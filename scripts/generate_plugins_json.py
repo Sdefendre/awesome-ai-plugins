@@ -448,6 +448,11 @@ def parse_plugins(readme_path: Path) -> list[dict]:
         desc = desc.rstrip(".")
         entry_platform = "standalone" if standalone else current_platform
 
+        # Upstream directory listings already come from the Codex feed. Their
+        # parent catalog is not a plugin repository to install or probe.
+        if url.startswith("https://github.com/hashgraph-online/awesome-codex-plugins/tree/main/plugins/"):
+            continue
+
         # github.com URLs only; relative paths (./plugins/...) are skipped.
         owner_match = re.match(
             r"https://github\.com/([^/]+)/([^/#?]+)",

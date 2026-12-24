@@ -302,6 +302,16 @@ def claude_marketplace_readme(directory: str, name: str) -> Path:
 
 
 class GeneratePluginsJsonTests(unittest.TestCase):
+    def test_upstream_directory_is_not_a_standalone_plugin_repo(self):
+        with tempfile.TemporaryDirectory() as folder:
+            readme = claude_marketplace_readme(folder, "Example")
+            with readme.open("a") as out:
+                out.write(
+                    "- [Tool](https://github.com/hashgraph-online/awesome-codex-plugins/"
+                    "tree/main/plugins/example/tool) - Mirrored tool.\n"
+                )
+            self.assertEqual([row["name"] for row in MODULE.parse_plugins(readme)], ["Example"])
+
     def test_manifest_probe_continues_after_one_candidate_network_failure(self) -> None:
         # A timeout on an earlier manifest location must not suppress a
         # separately verified later candidate for the same repository.
